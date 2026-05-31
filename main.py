@@ -5,15 +5,18 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 import google.generativeai as genai
 from duckduckgo_search import DDGS
 
+# Loglarni sozlash
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 
-# 🔑 TOKENLARINGIZ (Yangilangan variant):
+# 🔑 SIZNING TO'G'RI TOKENLARINGIZ:
 BOT_TOKEN = "8723234774:AAEK-oLvIVFLlPV7n7ZF4UEaNh6wStR9RHU"
-GEMINI_API_KEY = "AQ.Ab8RN6IXoma9bukC5WstPrpsn3JisVtRodCLzL_aLCTvv5QP0Q"
+GEMINI_API_KEY = "AQ.Ab8RN6KkdaFdPKOk9o_klMggikxuVLwKJ2ck6udC3SG_JYxxzg"
 
+# Gemini AI (Eng oxirgi 1.5-flash modeli)
 genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel('gemini-pro')
+model = genai.GenerativeModel('gemini-1.5-flash')
 
+# Internetdan qidirish funksiyasi
 def internetdan_qidirish(sorov: str) -> str:
     try:
         with DDGS() as ddgs:
@@ -24,9 +27,11 @@ def internetdan_qidirish(sorov: str) -> str:
         logging.error(f"Qidiruvda xatolik: {e}")
     return ""
 
+# /start buyrug'i
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Salom! Men sizning mutlaqo yangi aqlli AI yordamchingizman. Menga istalgan savolingizni bering!")
 
+# Xabarlarga javob berish funksiyasi
 async def javob_berish(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
     await update.message.reply_chat_action(action="typing")
@@ -46,6 +51,7 @@ async def javob_berish(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logging.error(f"Gemini xatosi: {e}")
         await update.message.reply_text("Kechirasiz, hozir javob tayyorlashda xatolik bo'ldi. Birozdan so'ng qayta urinib ko'ring.")
 
+# Botni ishga tushirish
 def main():
     from threading import Thread
     from http.server import SimpleHTTPRequestHandler, HTTPServer
