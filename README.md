@@ -1,0 +1,1 @@
+# mening-yangi-jarvisim
